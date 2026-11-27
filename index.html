@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивный тест «Драйвер Гарантия» — ВТБ Привилегия</title>
+
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            vtb: {
+              bg: '#0A1628',
+              card: '#0D1F3C',
+              cardLight: '#13294B',
+              blue: '#002882',
+              blueBright: '#0037B3',
+              gold: '#C5A059',
+              goldLight: '#D9B978',
+              goldDark: '#9B7A3B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Базовые настройки темной темы ВТБ «Привилегия» */
+    html, body {
+      background-color: #0A1628;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Фоновое свечение и премиальный градиент */
+    .privilege-backdrop {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(197, 160, 89, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 12% 78%, rgba(0, 55, 179, 0.22) 0%, transparent 48%),
+        linear-gradient(180deg, #0A1628 0%, #091322 100%);
+    }
+
+    /* Анимация парящих частиц на фоне */
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.18;
+      }
+      50% {
+        transform: translateY(-28px) translateX(12px) scale(1.15);
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.18;
+      }
+    }
+
+    .bg-particle {
+      animation: floatParticle var(--dur, 9s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Анимация расходящихся защитных волн SVG-щита */
+    @keyframes shieldRipple {
+      0% {
+        transform: scale(0.82);
+        opacity: 0.65;
+      }
+      70% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+
+    .shield-ripple {
+      transform-origin: center;
+      animation: shieldRipple 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .shield-ripple-2 {
+      animation-delay: 1.2s;
+    }
+    .shield-ripple-3 {
+      animation-delay: 2.4s;
+    }
+
+    /* Мягкое парение самого щита */
+    @keyframes shieldFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .shield-float {
+      animation: shieldFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Плавное появление экранов */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Тонкий скроллбар в фирменном стиле */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A1628;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A63;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    /* Стили для печати отчета (белый лист, четкий контраст, футер с авторским правом) */
+    @media print {
+      body, html {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      .print-text-dark {
+        color: #0F172A !important;
+      }
+      .print-text-muted {
+        color: #475569 !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      footer.copyright-footer {
+        display: block !important;
+        background: #FFFFFF !important;
+        border-top: 1px solid #CBD5E1 !important;
+        color: #334155 !important;
+        margin-top: 24px !important;
+        padding-top: 12px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="privilege-backdrop flex flex-col min-h-screen antialiased selection:bg-vtb-gold/30 selection:text-vtb-goldLight">
+
+  <!-- Фоновые парящие частицы (декор страховой тематики) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
+    <span class="bg-particle absolute top-[14%] left-[8%] w-2 h-2 rounded-full bg-vtb-gold/50" style="--dur: 8s; --delay: 0s;"></span>
+    <span class="bg-particle absolute top-[28%] right-[12%] w-2.5 h-2.5 rounded-full bg-vtb-blueBright/60" style="--dur: 11s; --delay: 1.5s;"></span>
+    <span class="bg-particle absolute top-[62%] left-[16%] w-1.5 h-1.5 rounded-full bg-vtb-goldLight/50" style="--dur: 10s; --delay: 2.2s;"></span>
+    <span class="bg-particle absolute top-[76%] right-[18%] w-2 h-2 rounded-full bg-vtb-gold/40" style="--dur: 9.5s; --delay: 0.8s;"></span>
+    <span class="bg-particle absolute top-[45%] left-[52%] w-1.5 h-1.5 rounded-full bg-blue-400/40" style="--dur: 12s; --delay: 3s;"></span>
+    <span class="bg-particle absolute top-[88%] left-[38%] w-2 h-2 rounded-full bg-vtb-goldLight/35" style="--dur: 10.5s; --delay: 1.1s;"></span>
+  </div>
+
+  <!-- Верхняя навигационная панель -->
+  <header class="sticky top-0 z-40 bg-vtb-bg/90 backdrop-blur-md border-b border-vtb-gold/25 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Логотип и наименование -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-vtb-blueBright to-vtb-blue border border-vtb-gold/50 flex items-center justify-center shadow-lg shadow-vtb-blue/30 shrink-0">
+          <svg class="w-5 h-5 text-vtb-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.2l2 2 4-4.2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-vtb-goldLight">ВТБ Привилегия</span>
+            <span class="w-1 h-1 rounded-full bg-vtb-gold/60"></span>
+            <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">ООО СК «Росгосстрах Жизнь»</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight">
+            Аттестация «Драйвер Гарантия»
+          </h1>
+        </div>
+      </div>
+
+      <!-- 2 вкладки навигации -->
+      <nav class="flex items-center gap-1.5 bg-vtb-card p-1 rounded-xl border border-vtb-blueBright/30 self-start sm:self-auto">
+        <button id="nav-test" onclick="switchTab('test')"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Тестирование</span>
+        </button>
+
+        <button id="nav-analytics" onclick="switchTab('analytics')"
+                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Аналитика руководителя</span>
+          <span id="analyticsLockIcon" class="inline-flex items-center" title="Доступ защищен паролем">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основной контейнер приложения -->
+  <main id="appRoot" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Содержимое рендерится динамически -->
+  </main>
+
+  <!-- Постоянный футер с авторским правом (на всех экранах и при печати) -->
+  <footer class="copyright-footer relative z-10 mt-auto border-t border-vtb-gold/20 bg-vtb-bg/85 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2 text-xs text-slate-400 print-text-muted">
+        <span class="w-1.5 h-1.5 rounded-full bg-vtb-gold no-print"></span>
+        <span>Программа страхования «Драйвер Гарантия» · ВТБ Привилегия</span>
+      </div>
+      <div class="text-xs font-medium text-vtb-goldLight/90 tracking-wide print-text-dark">
+        © 2026 Жирнов Е.В. Управляющий директор по инвестициям РОО "Нижегородский"
+      </div>
+    </div>
+  </footer>
+
+  <!-- Всплывающие уведомления (Toast) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none no-print"></div>
+
+  <!-- Кастомное модальное окно подтверждения (без alert/confirm) -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 no-print">
+    <div class="bg-vtb-card border border-vtb-gold/40 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-slide">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-vtb-gold/15 border border-vtb-gold/40 text-vtb-goldLight flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-white">Подтверждение</h3>
+          <p id="modalMessage" class="text-sm text-slate-300 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeModal()"
+                class="px-4 py-2 rounded-xl bg-vtb-bg hover:bg-vtb-cardLight border border-slate-600/60 text-slate-200 text-xs sm:text-sm font-medium transition">
+          Отмена
+        </button>
+        <button id="modalConfirmBtn"
+                class="px-4 py-2 rounded-xl bg-vtb-gold hover:bg-vtb-goldLight text-vtb-bg text-xs sm:text-sm font-bold transition shadow-md">
+          Подтвердить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. КОНСТАНТЫ И БАНК ЗАДАНИЙ (ДОСЛОВНО ПО ТЗ)
+       ========================================================================= */
+
+    const STORAGE_KEY = 'vtb_driver_garantiya_privilege_v2';
+    const TEST_DURATION_SECONDS = 25 * 60; // 25 минут
+    const ACCESS_PASSWORD = 'VTB_1126';
+    const OPTION_LABELS = ['А', 'Б', 'В', 'Г'];
+
+    const COMPETENCY_META = {
+      product: {
+        label: 'Знание продукта',
+        desc: 'Вопросы теории 1–15 (параметры, доходность, защита, налоги)',
+        barClass: 'bg-vtb-blueBright',
+        badgeClass: 'bg-vtb-blueBright/20 text-blue-300 border-vtb-blueBright/40'
+      },
+      finance: {
+        label: 'Финансовая грамотность',
+        desc: 'Ситуации 2, 3, 4 (расчет дохода, выкупной суммы и формата выплат)',
+        barClass: 'bg-vtb-gold',
+        badgeClass: 'bg-vtb-gold/15 text-vtb-goldLight border-vtb-gold/40'
+      },
+      consulting: {
+        label: 'Навык консультирования',
+        desc: 'Ситуации 1, 5, 6 (работа с возражениями, раскрытие рисков и условий)',
+        barClass: 'bg-emerald-500',
+        badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+      }
+    };
+
+    // УРОВЕНЬ 1: 15 теоретических вопросов (по 1 баллу, компетенция: product)
+    const THEORY_QUESTIONS = [
+      {
+        id: 'T1',
+        num: 1,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какие валюты предусмотрены для оформления договора по программе «Драйвер Гарантия»?',
+        options: [
+          { id: 'a', text: 'Только российские рубли.', isCorrect: false },
+          { id: 'b', text: 'Российские рубли и доллары США.', isCorrect: true },
+          { id: 'c', text: 'Российские рубли, доллары США и евро.', isCorrect: false },
+          { id: 'd', text: 'Только доллары США.', isCorrect: false }
+        ],
+        explanation: 'Договор по программе «Драйвер Гарантия» оформляется в российских рублях или долларах США.'
+      },
+      {
+        id: 'T2',
+        num: 2,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какой минимальный размер страховой премии предусмотрен для оформления договора?',
+        options: [
+          { id: 'a', text: '100 000 рублей или 5 000 долларов США.', isCorrect: false },
+          { id: 'b', text: '250 000 рублей или 10 000 долларов США.', isCorrect: false },
+          { id: 'c', text: '350 000 рублей или 10 000 долларов США.', isCorrect: true },
+          { id: 'd', text: '500 000 рублей или 15 000 долларов США.', isCorrect: false }
+        ],
+        explanation: 'Минимальный размер страховой премии составляет 350 000 рублей или 10 000 долларов США.'
+      },
+      {
+        id: 'T3',
+        num: 3,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Как осуществляется оплата страховой премии по программе?',
+        options: [
+          { id: 'a', text: 'Ежемесячными платежами.', isCorrect: false },
+          { id: 'b', text: 'Ежеквартальными платежами.', isCorrect: false },
+          { id: 'c', text: 'Ежегодными платежами.', isCorrect: false },
+          { id: 'd', text: 'Единовременно при оформлении договора.', isCorrect: true }
+        ],
+        explanation: 'Страховая премия по программе «Драйвер Гарантия» оплачивается единовременно при оформлении договора.'
+      },
+      {
+        id: 'T4',
+        num: 4,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какова заявленная фиксированная годовая доходность в рублях для договора сроком на 3 года с выплатой дохода в конце программы?',
+        options: [
+          { id: 'a', text: '9,61%.', isCorrect: false },
+          { id: 'b', text: '11,50%.', isCorrect: false },
+          { id: 'c', text: '12,30%.', isCorrect: true },
+          { id: 'd', text: '13,60%.', isCorrect: false }
+        ],
+        explanation: 'Для договора в рублях сроком на 3 года с выплатой дохода в конце программы заявленная фиксированная годовая доходность составляет 12,30%.'
+      },
+      {
+        id: 'T5',
+        num: 5,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какова заявленная фиксированная годовая доходность в рублях для договора сроком на 10 лет с выплатой дохода в конце программы?',
+        options: [
+          { id: 'a', text: '17,92%.', isCorrect: false },
+          { id: 'b', text: '19,04%.', isCorrect: false },
+          { id: 'c', text: '19,66%.', isCorrect: true },
+          { id: 'd', text: '20,50%.', isCorrect: false }
+        ],
+        explanation: 'Для договора в рублях сроком на 10 лет с выплатой дохода в конце программы заявленная фиксированная годовая доходность составляет 19,66%.'
+      },
+      {
+        id: 'T6',
+        num: 6,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какая доходность предусмотрена по программе в долларах США на срок 5 лет при выплате дохода в конце программы?',
+        options: [
+          { id: 'a', text: '3,83%.', isCorrect: false },
+          { id: 'b', text: '4,59%.', isCorrect: true },
+          { id: 'c', text: '2,89%.', isCorrect: false },
+          { id: 'd', text: '1,78%.', isCorrect: false }
+        ],
+        explanation: 'По программе в долларах США на срок 5 лет при выплате дохода в конце программы предусмотрена доходность 4,59% годовых.'
+      },
+      {
+        id: 'T7',
+        num: 7,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'По какому курсу осуществляется оплата и выплата по договору страхования в иностранной валюте?',
+        options: [
+          { id: 'a', text: 'По внутреннему курсу банка на дату заключения договора.', isCorrect: false },
+          { id: 'b', text: 'По курсу валют на дату окончания программы, установленному страховой компанией.', isCorrect: false },
+          { id: 'c', text: 'По официальному курсу Банка России на дату соответствующей операции.', isCorrect: true },
+          { id: 'd', text: 'По среднему курсу валют за весь срок договора.', isCorrect: false }
+        ],
+        explanation: 'Оплата и выплата по договору страхования в иностранной валюте осуществляются по официальному курсу Банка России на дату соответствующей операции.'
+      },
+      {
+        id: 'T8',
+        num: 8,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Как временный порядок операций с наличной иностранной валютой влияет на операции по договорам страхования?',
+        options: [
+          { id: 'a', text: 'Запрещает получение страховых выплат в иностранной валюте.', isCorrect: false },
+          { id: 'b', text: 'Не затрагивает операции по договорам страхования.', isCorrect: true },
+          { id: 'c', text: 'Ограничивает выплату страхового дохода суммой 10 000 долларов США.', isCorrect: false },
+          { id: 'd', text: 'Позволяет страховой компании самостоятельно устанавливать курс выплаты.', isCorrect: false }
+        ],
+        explanation: 'Временный порядок операций с наличной иностранной валютой не затрагивает операции по договорам страхования.'
+      },
+      {
+        id: 'T9',
+        num: 9,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Что получает выгодоприобретатель при наступлении риска «Уход из жизни по любой причине» по договору с выплатой дохода в конце срока?',
+        options: [
+          { id: 'a', text: 'Только первоначальную страховую премию.', isCorrect: false },
+          { id: 'b', text: 'Только начисленный фиксированный доход.', isCorrect: false },
+          { id: 'c', text: '100% страховой премии плюс начисленный, но не выплаченный доход.', isCorrect: true },
+          { id: 'd', text: '30% страховой премии.', isCorrect: false }
+        ],
+        explanation: 'Выгодоприобретатель получает 100% страховой премии плюс начисленный, но не выплаченный доход.'
+      },
+      {
+        id: 'T10',
+        num: 10,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какая дополнительная выплата предусмотрена при наступлении риска «Уход из жизни в результате несчастного случая»?',
+        options: [
+          { id: 'a', text: '10% страховой премии.', isCorrect: false },
+          { id: 'b', text: '20% страховой премии.', isCorrect: false },
+          { id: 'c', text: '30% страховой премии дополнительно к выплате по риску «Уход из жизни по любой причине».', isCorrect: true },
+          { id: 'd', text: '100% страховой премии дополнительно к выплате по риску «Уход из жизни по любой причине».', isCorrect: false }
+        ],
+        explanation: 'Предусмотрена дополнительная выплата 30% страховой премии к выплате по риску «Уход из жизни по любой причине».'
+      },
+      {
+        id: 'T11',
+        num: 11,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'В течение какого срока клиент может отказаться от договора страхования и получить 100% внесенных денежных средств?',
+        options: [
+          { id: 'a', text: 'В течение 7 календарных дней.', isCorrect: false },
+          { id: 'b', text: 'В течение 10 рабочих дней.', isCorrect: false },
+          { id: 'c', text: 'В течение 14 календарных дней.', isCorrect: true },
+          { id: 'd', text: 'В течение 30 календарных дней.', isCorrect: false }
+        ],
+        explanation: 'Период охлаждения, в течение которого клиент может отказаться от договора и вернуть 100% взноса, составляет 14 календарных дней.'
+      },
+      {
+        id: 'T12',
+        num: 12,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Что происходит с размером выплаты при досрочном расторжении договора после окончания периода охлаждения?',
+        options: [
+          { id: 'a', text: 'Клиент всегда получает 100% внесенной страховой премии.', isCorrect: false },
+          { id: 'b', text: 'Клиент получает сумму в соответствии с таблицей выкупных сумм, установленной договором.', isCorrect: true },
+          { id: 'c', text: 'Клиент получает только начисленный доход.', isCorrect: false },
+          { id: 'd', text: 'Клиент получает 50% внесенной страховой премии независимо от срока договора.', isCorrect: false }
+        ],
+        explanation: 'После периода охлаждения при досрочном расторжении выплачивается выкупная сумма согласно таблице, установленной договором.'
+      },
+      {
+        id: 'T13',
+        num: 13,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какую выкупную сумму предусматривает таблица для договора в рублях сроком на 5 лет с выплатой дохода в конце программы, если клиент расторгает договор после 3 полных лет?',
+        options: [
+          { id: 'a', text: '71%.', isCorrect: false },
+          { id: 'b', text: '80%.', isCorrect: true },
+          { id: 'c', text: '90%.', isCorrect: false },
+          { id: 'd', text: '101%.', isCorrect: false }
+        ],
+        explanation: 'Для договора в рублях сроком на 5 лет с выплатой в конце программы выкупная сумма после 3 полных лет составляет 80%.'
+      },
+      {
+        id: 'T14',
+        num: 14,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какие налоговые преимущества предусмотрены для программы долгосрочных сбережений граждан по представленным материалам?',
+        options: [
+          { id: 'a', text: 'Освобождение от всех налогов на протяжении срока договора.', isCorrect: false },
+          { id: 'b', text: 'Возможность получения налогового вычета при соблюдении установленных условий.', isCorrect: true },
+          { id: 'c', text: 'Автоматический возврат 22% от всей страховой премии без ограничений.', isCorrect: false },
+          { id: 'd', text: 'Освобождение от НДФЛ всех доходов клиента.', isCorrect: false }
+        ],
+        explanation: 'Предусмотрена возможность получения налогового вычета при соблюдении установленных законодательством условий.'
+      },
+      {
+        id: 'T15',
+        num: 15,
+        level: 1,
+        points: 1,
+        competency: 'product',
+        question: 'Какой максимальный совокупный размер расходов для получения налогового вычета по долгосрочным сбережениям указан в презентации за год?',
+        options: [
+          { id: 'a', text: '200 000 рублей.', isCorrect: false },
+          { id: 'b', text: '300 000 рублей.', isCorrect: false },
+          { id: 'c', text: '400 000 рублей, с возможностью увеличения до 500 000 рублей по договорам в пользу детей.', isCorrect: true },
+          { id: 'd', text: '1 000 000 рублей.', isCorrect: false }
+        ],
+        explanation: 'Максимальный совокупный размер расходов для вычета составляет 400 000 рублей в год, с возможностью увеличения до 500 000 рублей по договорам в пользу детей.'
+      }
+    ];
+
+    // УРОВЕНЬ 2: 6 практических ситуаций (по 2 балла)
+    // Компетенции: ситуации 2, 3, 4 -> finance; ситуации 1, 5, 6 -> consulting
+    const PRACTICE_SITUATIONS = [
+      {
+        id: 'P1',
+        num: 1,
+        level: 2,
+        points: 2,
+        competency: 'consulting',
+        title: 'Ситуация 1. Клиент сравнивает программу с банковским вкладом',
+        description: 'Клиент располагает 1 000 000 рублей и рассматривает возможность размещения средств на 3 года.',
+        quoteLabel: 'Реплика клиента',
+        quote: '«Зачем мне оформлять страхование? Я могу положить деньги на банковский вклад. В чем принципиальное отличие вашей программы?»',
+        question: 'Какой ответ сотрудника будет наиболее корректным?',
+        options: [
+          { id: 'a', text: '«Программа полностью аналогична банковскому вкладу, но доходность по ней всегда выше».', isCorrect: false },
+          { id: 'b', text: '«Программа позволяет зафиксировать предусмотренную договором доходность на срок действия договора, одновременно обеспечивая страховую защиту. При этом важно учитывать, что досрочное расторжение может привести к получению суммы меньше внесенной премии».', isCorrect: true },
+          { id: 'c', text: '«В отличие от вклада, вы можете забрать всю сумму в любой момент без потери дохода».', isCorrect: false },
+          { id: 'd', text: '«Основное преимущество программы заключается исключительно в налоговом вычете».', isCorrect: false }
+        ],
+        explanation: 'Сотрудник должен объяснить, что страховая программа и банковский вклад являются разными финансовыми инструментами. Программа предусматривает фиксированный доход по условиям договора и страховое покрытие, но имеет особенности досрочного расторжения.'
+      },
+      {
+        id: 'P2',
+        num: 2,
+        level: 2,
+        points: 2,
+        competency: 'finance',
+        title: 'Ситуация 2. Клиент хочет разместить 1 млн рублей на 3 года',
+        description: 'Клиент рассматривает программу в рублях с выплатой дохода в конце срока. Сотрудник предлагает срок 3 года.',
+        quoteLabel: 'Обстоятельства',
+        quote: 'По презентации фиксированная доходность составляет 12,30% годовых, совокупный доход за срок программы - 36,90%.',
+        question: 'Какой доход предусмотрен по представленным условиям на первоначальную страховую премию 1 000 000 рублей?',
+        options: [
+          { id: 'a', text: '123 000 рублей за весь срок.', isCorrect: false },
+          { id: 'b', text: '246 000 рублей за весь срок.', isCorrect: false },
+          { id: 'c', text: '369 000 рублей за весь срок.', isCorrect: true },
+          { id: 'd', text: '390 000 рублей за весь срок.', isCorrect: false }
+        ],
+        explanation: 'Совокупный доход составляет 36,90% от страховой премии. Расчет: 1 000 000 × 36,90% = 369 000 рублей. Общая сумма выплаты по окончании программы без учета возможного налогообложения составит 1 369 000 рублей.'
+      },
+      {
+        id: 'P3',
+        num: 3,
+        level: 2,
+        points: 2,
+        competency: 'finance',
+        title: 'Ситуация 3. Клиент хочет досрочно расторгнуть договор',
+        description: 'Клиент оформил договор в рублях сроком на 5 лет с выплатой дохода в конце программы. Размер страховой премии - 1 000 000 рублей.',
+        quoteLabel: 'Обстоятельства',
+        quote: 'После 3 полных лет клиент решил расторгнуть договор и вернуть деньги.',
+        question: 'Какую сумму предусмотрено выплатить согласно таблице выкупных сумм в презентации?',
+        options: [
+          { id: 'a', text: '630 000 рублей.', isCorrect: false },
+          { id: 'b', text: '710 000 рублей.', isCorrect: false },
+          { id: 'c', text: '800 000 рублей.', isCorrect: true },
+          { id: 'd', text: '1 000 000 рублей.', isCorrect: false }
+        ],
+        explanation: 'Для договора сроком на 5 лет при расторжении после 3 полных лет выкупная сумма составляет 80% страховой премии. Расчет: 1 000 000 × 80% = 800 000 рублей. Сотрудник должен заранее объяснять клиенту, что досрочное расторжение не гарантирует возврат всей первоначальной суммы.'
+      },
+      {
+        id: 'P4',
+        num: 4,
+        level: 2,
+        points: 2,
+        competency: 'finance',
+        title: 'Ситуация 4. Клиент хочет получать доход ежегодно',
+        description: 'Клиент располагает 50 000 долларов США и рассматривает размещение средств на 5 лет. При этом ему важно получать доход ежегодно, а не ждать окончания программы.',
+        quoteLabel: 'Обстоятельства',
+        quote: 'По презентации для долларовой программы на 5 лет предусмотрены следующие показатели: ежегодная выплата - 3,83% годовых; выплата в конце программы - 4,59% годовых.',
+        question: 'Какой вариант следует предложить клиенту с учетом его потребности?',
+        options: [
+          { id: 'a', text: 'Программу с выплатой дохода в конце срока со ставкой 4,59%.', isCorrect: false },
+          { id: 'b', text: 'Программу с ежегодной выплатой купонов со ставкой 3,83%.', isCorrect: true },
+          { id: 'c', text: 'Программу на 3 года с выплатой 2,89%.', isCorrect: false },
+          { id: 'd', text: 'Программу в рублях со ставкой 13,60%.', isCorrect: false }
+        ],
+        explanation: 'Клиенту важна регулярная выплата дохода. Поэтому необходимо рассматривать вариант с ежегодными купонами. Сотрудник должен также объяснить разницу между ежегодной выплатой и выплатой дохода в конце программы.'
+      },
+      {
+        id: 'P5',
+        num: 5,
+        level: 2,
+        points: 2,
+        competency: 'consulting',
+        title: 'Ситуация 5. Клиент интересуется страховой защитой',
+        description: 'Клиент оформил договор с выплатой дохода в конце программы и заранее назначил выгодоприобретателя.',
+        quoteLabel: 'Обстоятельства',
+        quote: 'Во время действия договора произошло непредвиденное событие: застрахованный погиб в результате несчастного случая.',
+        question: 'Какая выплата предусмотрена согласно представленной презентации?',
+        options: [
+          { id: 'a', text: 'Только возврат первоначальной страховой премии.', isCorrect: false },
+          { id: 'b', text: 'Только начисленный фиксированный доход.', isCorrect: false },
+          { id: 'c', text: 'Выплата по риску «Уход из жизни по любой причине» плюс дополнительные 30% страховой премии по риску несчастного случая.', isCorrect: true },
+          { id: 'd', text: 'Только 30% от первоначальной страховой премии.', isCorrect: false }
+        ],
+        explanation: 'При наступлении риска ухода из жизни в результате несчастного случая предусмотрена выплата по основному риску и дополнительная выплата в размере 30% страховой премии. Конкретный размер выплаты зависит от условий договора и применимых ограничений страхового покрытия.'
+      },
+      {
+        id: 'P6',
+        num: 6,
+        level: 2,
+        points: 2,
+        competency: 'consulting',
+        title: 'Ситуация 6. Клиент хочет получить налоговый вычет',
+        description: 'Клиент планирует оформить договор страхования жизни и интересуется возможностью получения налогового вычета.',
+        quoteLabel: 'Реплика клиента',
+        quote: '«Могу ли я вернуть часть уплаченных денег через налоговую? Какие условия для этого должны быть выполнены?»',
+        question: 'Какой ответ сотрудника будет наиболее корректным с учетом представленной презентации?',
+        options: [
+          { id: 'a', text: '«Налоговый вычет предоставляется автоматически каждому клиенту независимо от срока договора».', isCorrect: false },
+          { id: 'b', text: '«Достаточно оформить договор на любую сумму, налоговый вычет предоставляется без дополнительных условий».', isCorrect: false },
+          { id: 'c', text: '«Необходимо проверить срок договора, статус страхователя и выгодоприобретателя, налоговое резидентство, наличие облагаемого НДФЛ дохода и оплату взносов за счет собственных средств. Также необходимо проверить соблюдение остальных требований законодательства».', isCorrect: true },
+          { id: 'd', text: '«Налоговый вычет предоставляется только при оформлении договора в долларах США».', isCorrect: false }
+        ],
+        explanation: 'Право на налоговый вычет зависит от выполнения установленных законом условий. Сотрудник не должен обещать вычет без проверки обстоятельств клиента и актуальных требований законодательства.'
+      }
+    ];
+
+    const ALL_ITEMS_MAP = {};
+    [...THEORY_QUESTIONS, ...PRACTICE_SITUATIONS].forEach(item => {
+      ALL_ITEMS_MAP[item.id] = item;
+    });
+
+    /* =========================================================================
+       2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+       ========================================================================= */
+
+    const state = {
+      activeTab: 'test',       // 'test' | 'analytics'
+      testPhase: 'start',      // 'start' | 'level1' | 'transition' | 'level2' | 'report'
+      employeeName: '',
+      department: '',
+      session: null,           // активная попытка
+      timerInterval: null,
+      viewingAttempt: null,    // просматриваемый отчет
+      reportFilter: 'errors',  // 'errors' | 'all'
+      reviewUnlocked: false,   // пароль VTB_1126 для детального разбора
+      analyticsUnlocked: false,// пароль VTB_1126 для аналитики руководителя
+      analyticsSearch: '',
+      modalCallback: null
+    };
+
+    /* =========================================================================
+       3. УТИЛИТЫ (БЕЗОПАСНОСТЬ, ПЕРЕМЕШИВАНИЕ, ХРАНИЛИЩЕ, ФОРМАТИРОВАНИЕ)
+       ========================================================================= */
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeName(str) {
+      return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Алгоритм Фишера–Йетса для честного перемешивания
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(seconds) {
+      const safe = Math.max(0, seconds);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatDateTime(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleString('ru-RU', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    function loadAttempts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAttempts(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast('Не удалось сохранить данные в локальное хранилище браузера.', 'error');
+      }
+    }
+
+    /* =========================================================================
+       4. УВЕДОМЛЕНИЯ (TOAST) И МОДАЛЬНОЕ ОКНО
+       ========================================================================= */
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-vtb-card border-emerald-500/60 text-emerald-200',
+        error: 'bg-vtb-card border-rose-500/60 text-rose-200',
+        info: 'bg-vtb-card border-vtb-gold/50 text-vtb-goldLight'
+      };
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium animate-fade-slide ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(title, message, onConfirm, confirmText = 'Подтвердить') {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmText;
+      state.modalCallback = onConfirm;
+      btn.onclick = () => {
+        const cb = state.modalCallback;
+        closeModal();
+        if (typeof cb === 'function') cb();
+      };
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      state.modalCallback = null;
+    }
+
+    /* =========================================================================
+       5. ЛОГИКА ОЦЕНКИ, КОМПЕТЕНЦИЙ И МАТРИЦЫ РЕКОМЕНДАЦИЙ
+       ========================================================================= */
+
+    function evaluateAttempt(theoryScore, practiceScore, answers) {
+      const totalScore = theoryScore + practiceScore;
+      const correctCount = answers.filter(a => a.isCorrect).length;
+      const percentCorrect = Math.round((correctCount / 21) * 100);
+
+      // Шкала оценки с обязательным порогом практики >= 8 из 12
+      let statusLabel = '';
+      let passed = false;
+      let statusBadgeClass = '';
+
+      if (practiceScore < 8) {
+        passed = false;
+        statusLabel = totalScore >= 22
+          ? 'Тест не пройден (недостаточный балл по практике)'
+          : (totalScore >= 18 ? 'Требуется дополнительное обучение' : 'Тест не пройден');
+        if (totalScore >= 22) {
+          statusBadgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else if (totalScore >= 18) {
+          statusBadgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        } else {
+          statusBadgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        }
+      } else {
+        if (totalScore >= 24) {
+          passed = true;
+          statusLabel = 'Отлично';
+          statusBadgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        } else if (totalScore >= 22) {
+          passed = true;
+          statusLabel = 'Хорошо, тест пройден';
+          statusBadgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        } else if (totalScore >= 18) {
+          passed = false;
+          statusLabel = 'Требуется дополнительное обучение';
+          statusBadgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        } else {
+          passed = false;
+          statusLabel = 'Тест не пройден';
+          statusBadgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        }
+      }
+
+      // Расчет 3 компетенций (%)
+      const compCounters = {
+        product: { earned: 0, max: 0 },
+        finance: { earned: 0, max: 0 },
+        consulting: { earned: 0, max: 0 }
+      };
+
+      answers.forEach(ans => {
+        const item = ALL_ITEMS_MAP[ans.itemId];
+        if (!item) return;
+        const c = item.competency;
+        compCounters[c].max += item.points;
+        if (ans.isCorrect) compCounters[c].earned += item.points;
+      });
+
+      const competencies = {
+        product: compCounters.product.max ? Math.round((compCounters.product.earned / compCounters.product.max) * 100) : 0,
+        finance: compCounters.finance.max ? Math.round((compCounters.finance.earned / compCounters.finance.max) * 100) : 0,
+        consulting: compCounters.consulting.max ? Math.round((compCounters.consulting.earned / compCounters.consulting.max) * 100) : 0
+      };
+
+      // Матрица рекомендаций руководителю
+      // Высокая теория: >= 12 из 15 (80%), Высокая практика: >= 8 из 12
+      const highTheory = theoryScore >= 12;
+      const highPractice = practiceScore >= 8;
+
+      let recommendation = '';
+      let recommendationDetail = '';
+
+      if (highTheory && highPractice) {
+        recommendation = 'Допуск к самостоятельному консультированию';
+        recommendationDetail = 'Сотрудник уверенно владеет параметрами программы «Драйвер Гарантия» и корректно применяет знания в диалоге с клиентом.';
+      } else if (highTheory && !highPractice) {
+        recommendation = 'Отработка клиентских диалогов';
+        recommendationDetail = 'Теоретическая база усвоена хорошо, но требуются практические ролевые игры: расчеты, работа с возражениями и раскрытие рисков.';
+      } else if (!highTheory && highPractice) {
+        recommendation = 'Повторение условий и параметров программы';
+        recommendationDetail = 'Хорошие коммуникативные навыки, однако необходимо закрепить точные ставки, сроки, выкупные суммы и налоговые условия по презентации.';
+      } else {
+        recommendation = 'Повторное обучение и повторная аттестация';
+        recommendationDetail = 'Необходимо пройти повторное обучение по продукту «Драйвер Гарантия», разобрать кейсы с наставником и пересдать тест.';
+      }
+
+      return {
+        totalScore,
+        correctCount,
+        percentCorrect,
+        passed,
+        statusLabel,
+        statusBadgeClass,
+        competencies,
+        recommendation,
+        recommendationDetail
+      };
+    }
+
+    /* =========================================================================
+       6. УПРАВЛЕНИЕ СЕССИЕЙ ТЕСТИРОВАНИЯ И ТАЙМЕРОМ
+       ========================================================================= */
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        if (!state.session) {
+          stopTimer();
+          return;
+        }
+        state.session.secondsLeft -= 1;
+        updateTimerDom();
+        if (state.session.secondsLeft <= 0) {
+          stopTimer();
+          showToast('Время тестирования истекло. Тест завершен автоматически.', 'info');
+          finishTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDom() {
+      const el = document.getElementById('timerDisplay');
+      const box = document.getElementById('timerBox');
+      if (!el || !state.session) return;
+
+      el.textContent = formatTime(state.session.secondsLeft);
+      const isUrgent = state.session.secondsLeft < 300; // менее 5 минут
+      if (box) {
+        box.className = isUrgent
+          ? 'flex items-center gap-2 px-3.5 py-2 rounded-xl border bg-rose-500/20 border-rose-500 text-rose-300 font-bold text-sm animate-pulse'
+          : 'flex items-center gap-2 px-3.5 py-2 rounded-xl border bg-vtb-bg/80 border-vtb-gold/40 text-vtb-goldLight font-bold text-sm';
+      }
+    }
+
+    function startNewTest(prefillName = null, prefillDept = null) {
+      let name = prefillName !== null ? prefillName : (document.getElementById('inputName')?.value || '');
+      let dept = prefillDept !== null ? prefillDept : (document.getElementById('inputDept')?.value || '');
+
+      name = name.trim().replace(/\s+/g, ' ');
+      dept = dept.trim().replace(/\s+/g, ' ');
+
+      if (!name || !dept) {
+        const errEl = document.getElementById('formError');
+        if (errEl) {
+          errEl.textContent = !name
+            ? 'Пожалуйста, укажите ФИО сотрудника.'
+            : 'Пожалуйста, введите название подразделения.';
+          errEl.classList.remove('hidden');
+        }
+        (!name ? document.getElementById('inputName') : document.getElementById('inputDept'))?.focus();
+        return;
+      }
+
+      state.employeeName = name;
+      state.department = dept;
+      state.reviewUnlocked = false; // при новой попытке разбор снова закрыт
+
+      // Перемешиваем задания внутри каждого уровня и варианты внутри каждого задания
+      const shuffledL1 = shuffleArray(THEORY_QUESTIONS).map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      const shuffledL2 = shuffleArray(PRACTICE_SITUATIONS).map(s => ({
+        ...s,
+        shuffledOptions: shuffleArray(s.options)
+      }));
+
+      state.session = {
+        startedAt: new Date().toISOString(),
+        secondsLeft: TEST_DURATION_SECONDS,
+        level1: shuffledL1,
+        level2: shuffledL2,
+        currentIndex: 0,
+        selectedOptionId: null,
+        answers: []
+      };
+
+      state.activeTab = 'test';
+      state.testPhase = 'level1';
+      startTimer();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectOption(optionId) {
+      if (!state.session) return;
+      state.session.selectedOptionId = optionId;
+      renderApp();
+    }
+
+    function submitCurrentQuestion() {
+      if (!state.session || !state.session.selectedOptionId) return;
+
+      const isLevel1 = state.testPhase === 'level1';
+      const list = isLevel1 ? state.session.level1 : state.session.level2;
+      const currentItem = list[state.session.currentIndex];
+      const chosenObj = currentItem.shuffledOptions.find(o => o.id === state.session.selectedOptionId);
+      const correctObj = currentItem.shuffledOptions.find(o => o.isCorrect);
+
+      state.session.answers.push({
+        itemId: currentItem.id,
+        level: currentItem.level,
+        points: currentItem.points,
+        isCorrect: Boolean(chosenObj && chosenObj.isCorrect),
+        chosenText: chosenObj ? chosenObj.text : 'Нет ответа',
+        correctText: correctObj ? correctObj.text : ''
+      });
+
+      state.session.selectedOptionId = null;
+
+      if (state.session.currentIndex < list.length - 1) {
+        state.session.currentIndex += 1;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (isLevel1) {
+        state.testPhase = 'transition';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishTest(false);
+      }
+    }
+
+    function beginLevel2() {
+      if (!state.session) return;
+      state.session.currentIndex = 0;
+      state.session.selectedOptionId = null;
+      state.testPhase = 'level2';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finishTest(timedOut = false) {
+      stopTimer();
+      if (!state.session) return;
+
+      // Если время вышло, фиксируем оставшиеся неотвеченные задания как неверные
+      const answeredIds = new Set(state.session.answers.map(a => a.itemId));
+      const allSessionItems = [...state.session.level1, ...state.session.level2];
+      allSessionItems.forEach(item => {
+        if (!answeredIds.has(item.id)) {
+          const correctObj = item.options.find(o => o.isCorrect);
+          state.session.answers.push({
+            itemId: item.id,
+            level: item.level,
+            points: item.points,
+            isCorrect: false,
+            chosenText: timedOut ? 'Время истекло (нет ответа)' : 'Нет ответа',
+            correctText: correctObj ? correctObj.text : ''
+          });
+        }
+      });
+
+      const theoryScore = state.session.answers
+        .filter(a => a.level === 1 && a.isCorrect)
+        .reduce((sum, a) => sum + a.points, 0);
+
+      const practiceScore = state.session.answers
+        .filter(a => a.level === 2 && a.isCorrect)
+        .reduce((sum, a) => sum + a.points, 0);
+
+      const evalResult = evaluateAttempt(theoryScore, practiceScore, state.session.answers);
+
+      const attemptRecord = {
+        id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        employeeName: state.employeeName,
+        department: state.department,
+        completedAt: new Date().toISOString(),
+        durationSeconds: TEST_DURATION_SECONDS - Math.max(0, state.session.secondsLeft),
+        theoryScore,
+        practiceScore,
+        totalScore: evalResult.totalScore,
+        correctCount: evalResult.correctCount,
+        percentCorrect: evalResult.percentCorrect,
+        passed: evalResult.passed,
+        statusLabel: evalResult.statusLabel,
+        statusBadgeClass: evalResult.statusBadgeClass,
+        competencies: evalResult.competencies,
+        recommendation: evalResult.recommendation,
+        recommendationDetail: evalResult.recommendationDetail,
+        answers: state.session.answers
+      };
+
+      const attempts = loadAttempts();
+      attempts.push(attemptRecord);
+      saveAttempts(attempts);
+
+      state.viewingAttempt = attemptRecord;
+      state.reportFilter = attemptRecord.correctCount < 21 ? 'errors' : 'all';
+      state.reviewUnlocked = false;
+      state.session = null;
+      state.testPhase = 'report';
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAttemptReport(attemptId) {
+      const attempts = loadAttempts();
+      const found = attempts.find(a => a.id === attemptId);
+      if (!found) return;
+      state.viewingAttempt = found;
+      state.reportFilter = found.correctCount < 21 ? 'errors' : 'all';
+      state.reviewUnlocked = false;
+      state.activeTab = 'test';
+      state.testPhase = 'report';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToStart() {
+      stopTimer();
+      state.session = null;
+      state.reviewUnlocked = false;
+      state.testPhase = 'start';
+      state.activeTab = 'test';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       7. ПАРОЛЬНАЯ ЗАЩИТА (VTB_1126) И НАВИГАЦИЯ
+       ========================================================================= */
+
+    function switchTab(tab) {
+      if (state.session && tab !== 'test') {
+        openModal(
+          'Прервать текущее тестирование?',
+          'Если вы перейдете в раздел аналитики, текущая незавершенная попытка будет отменена.',
+          () => {
+            stopTimer();
+            state.session = null;
+            state.testPhase = 'start';
+            state.activeTab = tab;
+            renderApp();
+          },
+          'Перейти'
+        );
+        return;
+      }
+      state.activeTab = tab;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function unlockReview() {
+      const input = document.getElementById('reviewPasswordInput');
+      const err = document.getElementById('reviewPasswordError');
+      if (!input) return;
+
+      if (input.value === ACCESS_PASSWORD) {
+        state.reviewUnlocked = true;
+        showToast('Детальный разбор ответов и пояснения открыты.', 'success');
+        renderApp();
+      } else {
+        if (err) {
+          err.textContent = 'Неверный пароль. Доступ отклонен.';
+          err.classList.remove('hidden');
+        }
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function unlockAnalytics() {
+      const input = document.getElementById('analyticsPasswordInput');
+      const err = document.getElementById('analyticsPasswordError');
+      if (!input) return;
+
+      if (input.value === ACCESS_PASSWORD) {
+        state.analyticsUnlocked = true;
+        showToast('Вход в раздел «Аналитика руководителя» выполнен.', 'success');
+        renderApp();
+      } else {
+        if (err) {
+          err.textContent = 'Неверный пароль. Введите действующий пароль руководителя.';
+          err.classList.remove('hidden');
+        }
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function lockAnalytics() {
+      state.analyticsUnlocked = false;
+      showToast('Раздел «Аналитика руководителя» заблокирован.', 'info');
+      renderApp();
+    }
+
+    function setReportFilter(mode) {
+      state.reportFilter = mode;
+      renderApp();
+    }
+
+    /* =========================================================================
+       8. ДЕМО-ДАННЫЕ, ЭКСПОРТ CSV (UTF-8 BOM) И ОЧИСТКА БАЗЫ
+       ========================================================================= */
+
+    function generateMockAttempt(name, dept, daysAgo, wrongIds) {
+      const wrongSet = new Set(wrongIds);
+      const answers = [...THEORY_QUESTIONS, ...PRACTICE_SITUATIONS].map(item => {
+        const isCorrect = !wrongSet.has(item.id);
+        const correctOpt = item.options.find(o => o.isCorrect);
+        const wrongOpt = item.options.find(o => !o.isCorrect);
+        return {
+          itemId: item.id,
+          level: item.level,
+          points: item.points,
+          isCorrect,
+          chosenText: isCorrect ? correctOpt.text : wrongOpt.text,
+          correctText: correctOpt.text
+        };
+      });
+
+      const theoryScore = answers.filter(a => a.level === 1 && a.isCorrect).reduce((s, a) => s + a.points, 0);
+      const practiceScore = answers.filter(a => a.level === 2 && a.isCorrect).reduce((s, a) => s + a.points, 0);
+      const ev = evaluateAttempt(theoryScore, practiceScore, answers);
+      const dt = new Date(Date.now() - daysAgo * 86400000);
+
+      return {
+        id: 'demo_' + Math.random().toString(36).slice(2, 9),
+        employeeName: name,
+        department: dept,
+        completedAt: dt.toISOString(),
+        durationSeconds: 780 + Math.floor(Math.random() * 480),
+        theoryScore,
+        practiceScore,
+        totalScore: ev.totalScore,
+        correctCount: ev.correctCount,
+        percentCorrect: ev.percentCorrect,
+        passed: ev.passed,
+        statusLabel: ev.statusLabel,
+        statusBadgeClass: ev.statusBadgeClass,
+        competencies: ev.competencies,
+        recommendation: ev.recommendation,
+        recommendationDetail: ev.recommendationDetail,
+        answers
+      };
+    }
+
+    function loadDemoData() {
+      const demos = [
+        generateMockAttempt('Соколова Анна Сергеевна', 'ДО «Нижегородский» Привилегия', 6, ['T13', 'P3']),
+        generateMockAttempt('Морозов Дмитрий Игоревич', 'ДО «Нижегородский» Привилегия', 5, ['T6', 'T13', 'T15', 'P1', 'P3', 'P6']),
+        generateMockAttempt('Морозов Дмитрий Игоревич', 'ДО «Нижегородский» Привилегия', 2, ['T13', 'P3']),
+        generateMockAttempt('Волкова Елена Андреевна', 'ДО «Центральный» Привилегия', 4, ['T5', 'P6']),
+        generateMockAttempt('Кузнецов Алексей Петрович', 'ДО «Центральный» Привилегия', 3, ['T13', 'P1', 'P3', 'P6']),
+        generateMockAttempt('Орлова Мария Владимировна', 'ДО «Волжский» Привилегия', 1, ['T8']),
+        generateMockAttempt('Петров Сергей Николаевич', 'ДО «Волжский» Привилегия', 1, ['T4', 'T6', 'T13', 'T15', 'P2', 'P3'])
+      ];
+
+      const existing = loadAttempts();
+      saveAttempts([...existing, ...demos]);
+      showToast(`Загружено ${demos.length} демонстрационных записей.`, 'success');
+      renderApp();
+    }
+
+    function exportCSV() {
+      const attempts = loadAttempts();
+      if (!attempts.length) {
+        showToast('Нет данных для экспорта в CSV.', 'error');
+        return;
+      }
+
+      const headers = [
+        'ФИО сотрудника',
+        'Подразделение',
+        'Дата и время',
+        'Теория (из 15)',
+        'Практика (из 12)',
+        'Общий балл (из 27)',
+        'Правильных ответов (%)',
+        'Итоговый статус',
+        'Знание продукта (%)',
+        'Финансовая грамотность (%)',
+        'Навык консультирования (%)',
+        'Рекомендация руководителю'
+      ];
+
+      const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+      const rows = attempts.map(a => [
+        a.employeeName,
+        a.department,
+        formatDateTime(a.completedAt),
+        a.theoryScore,
+        a.practiceScore,
+        a.totalScore,
+        a.percentCorrect + '%',
+        a.statusLabel,
+        (a.competencies?.product ?? 0) + '%',
+        (a.competencies?.finance ?? 0) + '%',
+        (a.competencies?.consulting ?? 0) + '%',
+        a.recommendation
+      ].map(csvCell).join(';'));
+
+      // UTF-8 с BOM для корректного открытия кириллицы в Excel
+      const csvContent = '\uFEFF' + [headers.map(csvCell).join(';'), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `driver_garantiya_analytics_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Файл CSV успешно сформирован и скачан.', 'success');
+    }
+
+    function confirmClearDatabase() {
+      openModal(
+        'Очистить базу результатов?',
+        'Все сохраненные попытки сотрудников в этом браузере будут безвозвратно удалены.',
+        () => {
+          saveAttempts([]);
+          showToast('База результатов очищена.', 'info');
+          renderApp();
+        },
+        'Удалить все'
+      );
+    }
+
+    /* =========================================================================
+       9. РЕНДЕРИНГ ИНТЕРФЕЙСА
+       ========================================================================= */
+
+    function updateNavStyles() {
+      const btnTest = document.getElementById('nav-test');
+      const btnAnalytics = document.getElementById('nav-analytics');
+      const lockIcon = document.getElementById('analyticsLockIcon');
+
+      const activeCls = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap bg-vtb-gold text-vtb-bg shadow-md';
+      const inactiveCls = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/5';
+
+      if (btnTest) btnTest.className = state.activeTab === 'test' ? activeCls : inactiveCls;
+      if (btnAnalytics) btnAnalytics.className = state.activeTab === 'analytics' ? activeCls : inactiveCls;
+      if (lockIcon) lockIcon.classList.toggle('hidden', state.analyticsUnlocked);
+    }
+
+    function renderApp() {
+      updateNavStyles();
+      const root = document.getElementById('appRoot');
+      if (!root) return;
+
+      if (state.activeTab === 'test') {
+        if (state.testPhase === 'start') {
+          root.innerHTML = renderStartScreen();
+        } else if (state.testPhase === 'level1') {
+          root.innerHTML = renderQuestionScreen(1);
+        } else if (state.testPhase === 'transition') {
+          root.innerHTML = renderTransitionScreen();
+        } else if (state.testPhase === 'level2') {
+          root.innerHTML = renderQuestionScreen(2);
+        } else if (state.testPhase === 'report') {
+          root.innerHTML = renderReportScreen(state.viewingAttempt);
+        }
+      } else {
+        root.innerHTML = renderAnalyticsTab();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       ЭКРАН 1: РЕГИСТРАЦИЯ И СТАРТ (С SVG-ЩИТОМ И ПАРАМЕТРАМИ)
+       ------------------------------------------------------------------------- */
+    function renderStartScreen() {
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Премиальный баннер с анимированным SVG-щитом страховой защиты -->
+          <section class="relative overflow-hidden rounded-3xl bg-vtb-card border border-vtb-gold/30 p-6 sm:p-10 shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-to-br from-vtb-blue/40 via-transparent to-vtb-gold/10 pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vtb-gold/15 border border-vtb-gold/40 text-vtb-goldLight text-xs font-semibold tracking-wide">
+                  <span class="w-1.5 h-1.5 rounded-full bg-vtb-gold animate-pulse"></span>
+                  ВТБ Привилегия · Страхование жизни
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                  Интерактивный тест <span class="text-vtb-goldLight">«Драйвер Гарантия»</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Проверка теоретических знаний и практических навыков консультирования по программе страхования
+                  <strong class="text-white">ООО СК «Росгосстрах Жизнь»</strong>. Оценивается знание продукта,
+                  финансовая грамотность и качество работы с клиентом.
+                </p>
+
+                <!-- Карточка параметров теста -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  <div class="rounded-2xl bg-vtb-bg/75 border border-vtb-blueBright/35 p-3.5">
+                    <div class="text-xl font-extrabold text-white">21</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">15 теории + 6 практики</div>
+                  </div>
+                  <div class="rounded-2xl bg-vtb-bg/75 border border-vtb-gold/35 p-3.5">
+                    <div class="text-xl font-extrabold text-vtb-goldLight">27</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Максимум баллов</div>
+                  </div>
+                  <div class="rounded-2xl bg-vtb-bg/75 border border-vtb-blueBright/35 p-3.5">
+                    <div class="text-xl font-extrabold text-white">25 мин</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Лимит времени</div>
+                  </div>
+                  <div class="rounded-2xl bg-vtb-bg/75 border border-vtb-gold/35 p-3.5">
+                    <div class="text-xl font-extrabold text-emerald-400">22+</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Порог (практ. ≥ 8/12)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Анимированный SVG-щит с расходящимися защитными волнами -->
+              <div class="lg:col-span-5 flex items-center justify-center">
+                <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                  <svg class="w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Анимация страховой защиты">
+                    <!-- Расходящиеся защитные волны -->
+                    <circle cx="120" cy="120" r="68" stroke="#C5A059" stroke-width="1.5" class="shield-ripple" />
+                    <circle cx="120" cy="120" r="68" stroke="#0037B3" stroke-width="2" class="shield-ripple shield-ripple-2" />
+                    <circle cx="120" cy="120" r="68" stroke="#D9B978" stroke-width="1.2" class="shield-ripple shield-ripple-3" />
+
+                    <!-- Внешнее статическое орбитальное кольцо -->
+                    <circle cx="120" cy="120" r="82" stroke="rgba(197, 160, 89, 0.22)" stroke-width="1" stroke-dasharray="5 6" />
+                    <circle cx="120" cy="120" r="62" fill="url(#shieldHalo)" />
+
+                    <!-- Щит страховой защиты -->
+                    <g class="shield-float">
+                      <path d="M120 42L62 66V116C62 155.5 86.7 190.4 120 200C153.3 190.4 178 155.5 178 116V66L120 42Z"
+                            fill="url(#shieldBody)" stroke="url(#shieldGoldStroke)" stroke-width="3" />
+                      <path d="M120 54L74 73V115C74 147.8 93.8 176.6 120 185.5C146.2 176.6 166 147.8 166 115V73L120 54Z"
+                            stroke="rgba(217, 185, 120, 0.35)" stroke-width="1.2" />
+                      <!-- Галочка гарантии -->
+                      <path d="M98 119L113 134L144 101" stroke="#D9B978" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+
+                    <defs>
+                      <radialGradient id="shieldHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 120) rotate(90) scale(62)">
+                        <stop stop-color="#0037B3" stop-opacity="0.42" />
+                        <stop offset="1" stop-color="#0A1628" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="shieldBody" x1="62" y1="42" x2="178" y2="200" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0037B3" />
+                        <stop offset="0.55" stop-color="#002882" />
+                        <stop offset="1" stop-color="#0D1F3C" />
+                      </linearGradient>
+                      <linearGradient id="shieldGoldStroke" x1="62" y1="42" x2="178" y2="200" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#D9B978" />
+                        <stop offset="0.5" stop-color="#C5A059" />
+                        <stop offset="1" stop-color="#8A6B32" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Форма регистрации + Структура аттестации -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Регистрация сотрудника -->
+            <section class="lg:col-span-7 bg-vtb-card rounded-3xl border border-vtb-blueBright/35 p-6 sm:p-8 shadow-xl">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Регистрация участника</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Заполните данные для формирования индивидуального протокола и сохранения истории попыток.
+              </p>
+
+              <form onsubmit="event.preventDefault(); startNewTest();" class="mt-6 space-y-4">
+                <div>
+                  <label for="inputName" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                    ФИО сотрудника <span class="text-vtb-gold">*</span>
+                  </label>
+                  <input id="inputName" type="text" required
+                         value="${escapeHtml(state.employeeName)}"
+                         placeholder="Например: Иванов Иван Иванович"
+                         class="w-full px-4 py-3 rounded-xl bg-vtb-bg border border-slate-600/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-vtb-gold focus:border-vtb-gold transition" />
+                </div>
+
+                <div>
+                  <label for="inputDept" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                    Подразделение <span class="text-vtb-gold">*</span>
+                  </label>
+                  <!-- Обязательное текстовое поле БЕЗ выпадающего списка/datalist -->
+                  <input id="inputDept" type="text" required autocomplete="organization"
+                         value="${escapeHtml(state.department)}"
+                         placeholder="Введите наименование подразделения"
+                         class="w-full px-4 py-3 rounded-xl bg-vtb-bg border border-slate-600/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-vtb-gold focus:border-vtb-gold transition" />
+                </div>
+
+                <div id="formError" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-500/40 rounded-xl px-4 py-2.5"></div>
+
+                <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-vtb-gold to-vtb-goldLight hover:brightness-110 text-vtb-bg font-bold text-sm sm:text-base shadow-lg shadow-vtb-gold/20 transition flex items-center justify-center gap-2">
+                  <span>Начать тестирование</span>
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </form>
+            </section>
+
+            <!-- Информация об уровнях и критериях -->
+            <section class="lg:col-span-5 bg-vtb-card rounded-3xl border border-vtb-gold/25 p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <h3 class="text-lg font-bold text-white">Структура аттестации</h3>
+
+                <div class="rounded-2xl p-4 bg-vtb-bg/70 border-l-4 border-vtb-blueBright border-y border-r border-slate-700/60">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Уровень 1 · Теория</span>
+                    <span class="text-xs font-bold text-white">15 × 1 б. = 15 б.</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                    Параметры программы, доходность, валютные операции, страховая защита, выкупные суммы и налоговые условия.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl p-4 bg-vtb-bg/70 border-l-4 border-vtb-gold border-y border-r border-slate-700/60">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-vtb-goldLight">Уровень 2 · Практика</span>
+                    <span class="text-xs font-bold text-white">6 × 2 б. = 12 б.</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                    Клиентские ситуации: расчеты дохода и выкупных сумм, работа с возражениями и корректное раскрытие ограничений.
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-vtb-gold/10 border border-vtb-gold/30 text-xs text-slate-300 leading-relaxed">
+                <strong class="text-vtb-goldLight">Условие прохождения:</strong> набрать от <strong>22 баллов</strong> из 27
+                при обязательном результате <strong>не менее 8 баллов из 12</strong> за практический уровень.
+                Порядок вопросов и вариантов ответа перемешивается при каждой попытке.
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       ЭКРАН 2: ПРОХОЖДЕНИЕ ЗАДАНИЙ (УРОВЕНЬ 1 — СИНИЙ, УРОВЕНЬ 2 — ЗОЛОТОЙ)
+       ------------------------------------------------------------------------- */
+    function renderQuestionScreen(level) {
+      const s = state.session;
+      if (!s) return renderStartScreen();
+
+      const isLevel2 = level === 2;
+      const list = isLevel2 ? s.level2 : s.level1;
+      const item = list[s.currentIndex];
+
+      const completedGlobal = isLevel2 ? (15 + s.currentIndex) : s.currentIndex;
+      const progressPct = Math.round(((completedGlobal + 1) / 21) * 100);
+      const isLastOverall = isLevel2 && s.currentIndex === list.length - 1;
+      const isUrgent = s.secondsLeft < 300;
+
+      return `
+        <div class="max-w-4xl mx-auto animate-fade-slide space-y-5">
+          <!-- Верхняя панель статуса: уровень, прогресс, таймер -->
+          <div class="bg-vtb-card rounded-2xl border ${isLevel2 ? 'border-vtb-gold/45' : 'border-vtb-blueBright/45'} p-4 sm:p-5 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${isLevel2 ? 'bg-vtb-gold text-vtb-bg' : 'bg-vtb-blueBright text-white'}">
+                  ${isLevel2 ? 'Уровень 2 · Практика' : 'Уровень 1 · Теория'}
+                </span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-300">
+                  Задание ${s.currentIndex + 1} из ${list.length}
+                  <span class="text-slate-500 hidden sm:inline">(${isLevel2 ? '2 балла' : '1 балл'})</span>
+                </span>
+              </div>
+
+              <!-- Таймер -->
+              <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border ${isUrgent ? 'bg-rose-500/20 border-rose-500 text-rose-300 animate-pulse' : 'bg-vtb-bg/80 border-vtb-gold/40 text-vtb-goldLight'} font-bold text-sm">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="timerDisplay">${formatTime(s.secondsLeft)}</span>
+              </div>
+            </div>
+
+            <!-- Прогресс-бар -->
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                <span>Общий прогресс: ${completedGlobal + 1} из 21</span>
+                <span class="font-semibold text-slate-200">${progressPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-vtb-bg overflow-hidden border border-slate-700/60">
+                <div class="h-full rounded-full transition-all duration-300 ${isLevel2 ? 'bg-gradient-to-r from-vtb-gold to-vtb-goldLight' : 'bg-gradient-to-r from-vtb-blue to-vtb-blueBright'}"
+                     style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка задания -->
+          <section class="bg-vtb-card rounded-3xl border-t-4 ${isLevel2 ? 'border-t-vtb-gold border-x border-b border-vtb-gold/30' : 'border-t-vtb-blueBright border-x border-b border-vtb-blueBright/30'} p-6 sm:p-8 shadow-2xl space-y-6">
+            ${isLevel2 ? `
+              <!-- СТРУКТУРА ПРАКТИЧЕСКОЙ СИТУАЦИИ (УРОВЕНЬ 2) -->
+              <div class="space-y-4">
+                <!-- 1. Бейдж «Практика: работа с клиентом» и заголовок ситуации -->
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vtb-gold/15 border border-vtb-gold/45 text-vtb-goldLight text-xs font-bold uppercase tracking-wider">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                    Практика: работа с клиентом
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-3 leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h2>
+                </div>
+
+                <!-- 2. Краткое описание клиента и его потребности -->
+                <div class="rounded-2xl bg-vtb-bg/65 border border-slate-700/70 p-4 text-sm text-slate-300 leading-relaxed">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Описание клиента и потребности</div>
+                  ${escapeHtml(item.description)}
+                </div>
+
+                <!-- 3. Выделенный блок с репликой клиента или описанием обстоятельств -->
+                <div class="rounded-2xl bg-gradient-to-r from-vtb-gold/15 to-vtb-gold/5 border-l-4 border-vtb-gold p-4 sm:p-5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-vtb-goldLight mb-1.5">
+                    ${escapeHtml(item.quoteLabel)}
+                  </div>
+                  <p class="text-sm sm:text-base font-medium text-white italic leading-relaxed">
+                    ${escapeHtml(item.quote)}
+                  </p>
+                </div>
+
+                <!-- 4. Вопрос сотруднику -->
+                <div class="pt-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-vtb-gold mb-1">Вопрос сотруднику</div>
+                  <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+                    ${escapeHtml(item.question)}
+                  </h3>
+                </div>
+              </div>
+            ` : `
+              <!-- СТРУКТУРА ТЕОРЕТИЧЕСКОГО ВОПРОСА (УРОВЕНЬ 1) -->
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-300">
+                  Теоретический вопрос · 1 балл
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-white leading-snug">
+                  ${escapeHtml(item.question)}
+                </h2>
+              </div>
+            `}
+
+            <!-- 5. Четыре варианта ответа (А, Б, В, Г) -->
+            <div class="space-y-3" role="radiogroup" aria-label="Варианты ответа">
+              ${item.shuffledOptions.map((opt, idx) => {
+                const isSelected = s.selectedOptionId === opt.id;
+                const activeBorder = isLevel2
+                  ? 'border-vtb-gold bg-vtb-gold/15 ring-1 ring-vtb-gold'
+                  : 'border-vtb-blueBright bg-vtb-blueBright/25 ring-1 ring-vtb-blueBright';
+                const badgeCls = isSelected
+                  ? (isLevel2 ? 'bg-vtb-gold text-vtb-bg' : 'bg-vtb-blueBright text-white')
+                  : 'bg-vtb-bg border border-slate-600 text-slate-300';
+
+                return `
+                  <button type="button" onclick="selectOption('${opt.id}')"
+                          class="w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 ${isSelected ? activeBorder : 'border-slate-700/80 bg-vtb-bg/60 hover:bg-vtb-cardLight/70 hover:border-slate-500'}">
+                    <span class="w-8 h-8 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 transition ${badgeCls}">
+                      ${OPTION_LABELS[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-100 leading-relaxed pt-0.5">
+                      ${escapeHtml(opt.text)}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- 6. Кнопка перехода к следующему заданию / Завершить тест -->
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-700/60">
+              <div class="text-xs text-slate-400">
+                Сотрудник: <span class="text-slate-200 font-medium">${escapeHtml(state.employeeName)}</span>
+              </div>
+              <button type="button"
+                      onclick="submitCurrentQuestion()"
+                      ${!s.selectedOptionId ? 'disabled' : ''}
+                      class="px-7 py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
+                        !s.selectedOptionId
+                          ? 'bg-slate-700/60 text-slate-400 cursor-not-allowed'
+                          : (isLevel2
+                              ? 'bg-gradient-to-r from-vtb-gold to-vtb-goldLight text-vtb-bg hover:brightness-110 shadow-lg shadow-vtb-gold/20'
+                              : 'bg-vtb-blueBright hover:bg-blue-600 text-white shadow-lg shadow-vtb-blueBright/30')
+                      }">
+                <span>${isLastOverall ? 'Завершить тест' : 'Следующее задание'}</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       ЭКРАН ПЕРЕХОДА МЕЖДУ УРОВНЕМ 1 И УРОВНЕМ 2
+       ------------------------------------------------------------------------- */
+    function renderTransitionScreen() {
+      const s = state.session;
+      return `
+        <div class="max-w-2xl mx-auto mt-4 sm:mt-8 animate-fade-slide">
+          <section class="bg-vtb-card rounded-3xl border border-vtb-gold/45 p-7 sm:p-10 text-center shadow-2xl space-y-6">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-vtb-gold/15 border border-vtb-gold/50 text-vtb-goldLight flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-vtb-goldLight">Уровень 1 завершен</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Переход к Уровню 2: Практика</h2>
+              <p class="text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                Впереди <strong class="text-white">6 практических клиентских ситуаций</strong>.
+                Каждый правильный ответ оценивается в <strong class="text-vtb-goldLight">2 балла</strong> (максимум 12 баллов).
+                Для успешного прохождения теста необходимо набрать не менее <strong>8 баллов</strong> в этом блоке.
+              </p>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-vtb-bg border border-vtb-gold/30 text-sm text-vtb-goldLight font-semibold">
+              <span>Осталось времени:</span>
+              <span id="timerDisplay">${formatTime(s ? s.secondsLeft : 0)}</span>
+            </div>
+
+            <div>
+              <button onclick="beginLevel2()"
+                      class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-vtb-gold to-vtb-goldLight text-vtb-bg font-bold text-sm sm:text-base hover:brightness-110 shadow-lg shadow-vtb-gold/25 transition">
+                Перейти к практическим ситуациям
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       ЭКРАН 3: ИТОГОВЫЙ ОТЧЕТ ТЕСТИРОВАНИЯ
+       ------------------------------------------------------------------------- */
+    function renderReportScreen(attempt) {
+      if (!attempt) return renderStartScreen();
+
+      const allAttempts = loadAttempts();
+      const empHistory = allAttempts
+        .filter(a => normalizeName(a.employeeName) === normalizeName(attempt.employeeName))
+        .sort((a, b) => new Date(a.completedAt) - new Date(b.completedAt));
+
+      const errorsCount = attempt.answers.filter(a => !a.isCorrect).length;
+      const filteredAnswers = state.reportFilter === 'errors'
+        ? attempt.answers.filter(a => !a.isCorrect)
+        : attempt.answers;
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Шапка отчета и ключевые показатели -->
+          <section class="print-card bg-vtb-card rounded-3xl border border-vtb-gold/35 p-6 sm:p-8 shadow-2xl">
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6 border-b border-slate-700/70">
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-[0.18em] text-vtb-goldLight print-text-muted">
+                  Итоговый протокол тестирования · «Драйвер Гарантия»
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white print-text-dark">
+                  ${escapeHtml(attempt.employeeName)}
+                </h2>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-300 print-text-muted">
+                  <span>Подразделение: <strong class="text-white print-text-dark">${escapeHtml(attempt.department)}</strong></span>
+                  <span>•</span>
+                  <span>Дата и время: <strong class="text-white print-text-dark">${formatDateTime(attempt.completedAt)}</strong></span>
+                </div>
+              </div>
+
+              <!-- Итоговый статус -->
+              <div class="flex flex-col items-start lg:items-end gap-2">
+                <span class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold ${attempt.statusBadgeClass}">
+                  ${escapeHtml(attempt.statusLabel)}
+                </span>
+                <div class="flex flex-wrap gap-2 no-print pt-1">
+                  <button onclick="startNewTest('${escapeHtml(attempt.employeeName)}', '${escapeHtml(attempt.department)}')"
+                          class="px-4 py-2 rounded-xl bg-vtb-gold hover:bg-vtb-goldLight text-vtb-bg text-xs sm:text-sm font-bold transition shadow-sm">
+                    Пройти повторно
+                  </button>
+                  <button onclick="window.print()"
+                          class="px-4 py-2 rounded-xl bg-vtb-bg hover:bg-vtb-cardLight border border-slate-600 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-vtb-goldLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Печать отчета
+                  </button>
+                  <button onclick="returnToStart()"
+                          class="px-3.5 py-2 rounded-xl bg-vtb-bg hover:bg-vtb-cardLight border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition">
+                    Новый участник
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 метрики результата -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+              <div class="print-card rounded-2xl bg-vtb-bg/80 border border-vtb-blueBright/35 p-4">
+                <div class="text-xs text-slate-400 print-text-muted">Уровень 1 (Теория)</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white print-text-dark mt-1">
+                  ${attempt.theoryScore} <span class="text-sm font-medium text-slate-400">/ 15</span>
+                </div>
+              </div>
+
+              <div class="print-card rounded-2xl bg-vtb-bg/80 border ${attempt.practiceScore < 8 ? 'border-rose-500/60' : 'border-vtb-gold/40'} p-4">
+                <div class="text-xs text-slate-400 print-text-muted">Уровень 2 (Практика)</div>
+                <div class="text-2xl sm:text-3xl font-extrabold ${attempt.practiceScore < 8 ? 'text-rose-400' : 'text-vtb-goldLight'} print-text-dark mt-1">
+                  ${attempt.practiceScore} <span class="text-sm font-medium text-slate-400">/ 12</span>
+                </div>
+                ${attempt.practiceScore < 8 ? '<div class="text-[11px] text-rose-400 mt-0.5">Ниже порога (минимум 8)</div>' : '<div class="text-[11px] text-emerald-400 mt-0.5">Порог выполнен (≥ 8)</div>'}
+              </div>
+
+              <div class="print-card rounded-2xl bg-vtb-bg/80 border border-vtb-gold/40 p-4">
+                <div class="text-xs text-slate-400 print-text-muted">Общий балл</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white print-text-dark mt-1">
+                  ${attempt.totalScore} <span class="text-sm font-medium text-slate-400">/ 27</span>
+                </div>
+              </div>
+
+              <div class="print-card rounded-2xl bg-vtb-bg/80 border border-slate-700/80 p-4">
+                <div class="text-xs text-slate-400 print-text-muted">Правильных ответов</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white print-text-dark mt-1">
+                  ${attempt.percentCorrect}%
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${attempt.correctCount} из 21 задания</div>
+              </div>
+            </div>
+
+            <!-- Рекомендация руководителю по матрице -->
+            <div class="mt-6 rounded-2xl bg-gradient-to-r from-vtb-blue/40 to-vtb-gold/10 border border-vtb-gold/30 p-5 print-card">
+              <div class="text-xs font-bold uppercase tracking-wider text-vtb-goldLight print-text-muted">
+                Рекомендация руководителю
+              </div>
+              <div class="text-base sm:text-lg font-bold text-white print-text-dark mt-1">
+                ${escapeHtml(attempt.recommendation)}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 print-text-muted mt-1 leading-relaxed">
+                ${escapeHtml(attempt.recommendationDetail)}
+              </p>
+            </div>
+          </section>
+
+          <!-- 3 индикатора компетенций с прогресс-барами -->
+          <section class="print-card print-break-inside bg-vtb-card rounded-3xl border border-vtb-blueBright/30 p-6 sm:p-8 shadow-xl">
+            <h3 class="text-lg font-bold text-white print-text-dark">Профиль компетенций сотрудника</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+              ${['product', 'finance', 'consulting'].map(key => {
+                const meta = COMPETENCY_META[key];
+                const val = attempt.competencies?.[key] ?? 0;
+                return `
+                  <div class="print-card rounded-2xl bg-vtb-bg/75 border border-slate-700/70 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold text-white print-text-dark">${meta.label}</span>
+                      <span class="text-sm font-extrabold text-vtb-goldLight print-text-dark">${val}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                      <div class="h-full rounded-full ${meta.barClass}" style="width: ${val}%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 print-text-muted leading-snug">${meta.desc}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Динамика попыток сотрудника (если > 1 попытки) -->
+          ${empHistory.length > 1 ? renderEmployeeDynamics(empHistory, attempt.id) : ''}
+
+          <!-- ДЕТАЛЬНЫЙ РАЗБОР ОТВЕТОВ (ЗАКРЫТ ПО УМОЛЧАНИЮ, ПАРОЛЬ VTB_1126, СКРЫТ ПРИ ПЕЧАТИ) -->
+          ${!state.reviewUnlocked ? `
+            <section class="no-print bg-vtb-card rounded-3xl border border-vtb-gold/35 p-6 sm:p-8 shadow-xl">
+              <div class="max-w-lg mx-auto text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-vtb-bg border border-vtb-gold/45 text-vtb-goldLight flex items-center justify-center shadow-lg">
+                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Детальный разбор ответов и пояснения</h3>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Доступ к перечню ошибок, правильным ответам и пояснениям защищен паролем.
+                  </p>
+                </div>
+                <form onsubmit="event.preventDefault(); unlockReview();" class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <input id="reviewPasswordInput" type="password" autocomplete="off"
+                         placeholder="Введите пароль доступа"
+                         class="flex-1 px-4 py-3 rounded-xl bg-vtb-bg border border-slate-600/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-vtb-gold focus:border-vtb-gold transition" />
+                  <button type="submit"
+                          class="px-6 py-3 rounded-xl bg-vtb-gold hover:bg-vtb-goldLight text-vtb-bg text-sm font-bold transition shadow-md whitespace-nowrap">
+                    Открыть разбор
+                  </button>
+                </form>
+                <div id="reviewPasswordError" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-500/40 rounded-xl px-4 py-2"></div>
+              </div>
+            </section>
+          ` : `
+            <section class="no-print bg-vtb-card rounded-3xl border border-slate-700/80 p-6 sm:p-8 shadow-xl">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-700/70">
+                <div>
+                  <h3 class="text-lg font-bold text-white">Детальный разбор ответов и пояснения</h3>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                    Ошибок допущено: <strong class="${errorsCount > 0 ? 'text-rose-400' : 'text-emerald-400'}">${errorsCount}</strong> из 21 задания
+                  </p>
+                </div>
+                <div class="inline-flex rounded-xl bg-vtb-bg p-1 border border-slate-700 self-start">
+                  <button onclick="setReportFilter('errors')"
+                          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.reportFilter === 'errors' ? 'bg-vtb-gold text-vtb-bg' : 'text-slate-300 hover:text-white'}">
+                    Только ошибки (${errorsCount})
+                  </button>
+                  <button onclick="setReportFilter('all')"
+                          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.reportFilter === 'all' ? 'bg-vtb-gold text-vtb-bg' : 'text-slate-300 hover:text-white'}">
+                    Все задания (21)
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-5 space-y-4">
+                ${filteredAnswers.length === 0 ? `
+                  <div class="text-center py-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+                    <div class="font-bold text-base">Ошибок не обнаружено!</div>
+                    <p class="text-xs text-emerald-200/80 mt-1">Переключите фильтр на «Все задания (21)», чтобы посмотреть пояснения.</p>
+                  </div>
+                ` : filteredAnswers.map(ans => {
+                  const item = ALL_ITEMS_MAP[ans.itemId];
+                  if (!item) return '';
+                  const isL2 = item.level === 2;
+                  return `
+                    <div class="rounded-2xl p-5 border ${ans.isCorrect ? 'border-emerald-500/35 bg-emerald-500/5' : 'border-rose-500/40 bg-rose-500/5'}">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${isL2 ? 'bg-vtb-gold/20 text-vtb-goldLight' : 'bg-vtb-blueBright/30 text-blue-300'}">
+                            ${isL2 ? 'Практика (2 б.)' : 'Теория (1 б.)'}
+                          </span>
+                          <span class="text-xs text-slate-400">${COMPETENCY_META[item.competency]?.label || ''}</span>
+                        </div>
+                        <span class="text-xs font-bold ${ans.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                          ${ans.isCorrect ? `+${item.points} б. (Верно)` : '0 б. (Ошибка)'}
+                        </span>
+                      </div>
+
+                      ${isL2 ? `<div class="text-sm font-bold text-vtb-goldLight mb-1">${escapeHtml(item.title)}</div>` : ''}
+                      <div class="text-sm font-semibold text-white">${escapeHtml(item.question)}</div>
+
+                      <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl border ${ans.isCorrect ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200' : 'bg-rose-500/10 border-rose-500/35 text-rose-200'}">
+                          <div class="text-[11px] font-bold uppercase opacity-75 mb-0.5">Ответ сотрудника:</div>
+                          <div>${escapeHtml(ans.chosenText)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl border bg-vtb-bg/80 border-slate-700 text-slate-200">
+                          <div class="text-[11px] font-bold uppercase text-emerald-400 mb-0.5">Правильный ответ:</div>
+                          <div>${escapeHtml(ans.correctText)}</div>
+                        </div>
+                      </div>
+
+                      ${item.explanation ? `
+                        <div class="mt-3 text-xs text-slate-300 bg-vtb-bg/70 rounded-xl p-3 border border-slate-700/70 leading-relaxed">
+                          <strong class="text-vtb-goldLight">Пояснение:</strong> ${escapeHtml(item.explanation)}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `}
+        </div>
+      `;
+    }
+
+    function renderEmployeeDynamics(history, currentId) {
+      return `
+        <section class="print-card print-break-inside bg-vtb-card rounded-3xl border border-vtb-gold/25 p-6 sm:p-8 shadow-xl">
+          <h3 class="text-lg font-bold text-white print-text-dark">Динамика попыток сотрудника</h3>
+          <p class="text-xs text-slate-400 print-text-muted mt-0.5">Всего попыток в истории: ${history.length}</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="border-b border-slate-700 text-[11px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-2.5 pr-3">№</th>
+                  <th class="py-2.5 px-3">Дата и время</th>
+                  <th class="py-2.5 px-3 text-center">Теория</th>
+                  <th class="py-2.5 px-3 text-center">Практика</th>
+                  <th class="py-2.5 px-3 text-center">Итого</th>
+                  <th class="py-2.5 px-3 text-center">Динамика</th>
+                  <th class="py-2.5 pl-3">Статус</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                ${history.map((h, idx) => {
+                  const prev = idx > 0 ? history[idx - 1] : null;
+                  const delta = prev ? h.totalScore - prev.totalScore : null;
+                  const isCurrent = h.id === currentId;
+                  const deltaHtml = delta === null
+                    ? '<span class="text-slate-500">—</span>'
+                    : (delta > 0
+                      ? `<span class="text-emerald-400 font-bold">+${delta} б.</span>`
+                      : (delta < 0 ? `<span class="text-rose-400 font-bold">${delta} б.</span>` : '<span class="text-slate-400">0 б.</span>'));
+
+                  return `
+                    <tr class="${isCurrent ? 'bg-vtb-gold/10' : ''}">
+                      <td class="py-2.5 pr-3 font-bold text-vtb-goldLight">#${idx + 1}</td>
+                      <td class="py-2.5 px-3 text-slate-300 print-text-dark whitespace-nowrap">${formatDateTime(h.completedAt)}</td>
+                      <td class="py-2.5 px-3 text-center text-slate-200 print-text-dark">${h.theoryScore}/15</td>
+                      <td class="py-2.5 px-3 text-center text-slate-200 print-text-dark">${h.practiceScore}/12</td>
+                      <td class="py-2.5 px-3 text-center font-bold text-white print-text-dark">${h.totalScore}/27</td>
+                      <td class="py-2.5 px-3 text-center">${deltaHtml}</td>
+                      <td class="py-2.5 pl-3 text-xs text-slate-300 print-text-dark">${escapeHtml(h.statusLabel)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       ВКЛАДКА 2: АНАЛИТИКА РУКОВОДИТЕЛЯ (ЗАЩИЩЕНА ПАРОЛЕМ VTB_1126)
+       ------------------------------------------------------------------------- */
+    function renderAnalyticsTab() {
+      if (!state.analyticsUnlocked) {
+        return `
+          <div class="max-w-md mx-auto mt-8 sm:mt-14 animate-fade-slide">
+            <section class="bg-vtb-card rounded-3xl border border-vtb-gold/40 p-7 sm:p-9 shadow-2xl text-center space-y-5">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-vtb-bg border border-vtb-gold/50 text-vtb-goldLight flex items-center justify-center shadow-lg">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[0.18em] text-vtb-goldLight">Ограниченный доступ</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Аналитика руководителя</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                  Для просмотра сводных KPI, рейтинга подразделений и журнала попыток введите пароль доступа.
+                </p>
+              </div>
+
+              <form onsubmit="event.preventDefault(); unlockAnalytics();" class="space-y-3 text-left">
+                <div>
+                  <label for="analyticsPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Пароль руководителя</label>
+                  <input id="analyticsPasswordInput" type="password" autocomplete="off" autofocus
+                         placeholder="Введите пароль"
+                         class="w-full px-4 py-3 rounded-xl bg-vtb-bg border border-slate-600/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-vtb-gold focus:border-vtb-gold transition" />
+                </div>
+                <div id="analyticsPasswordError" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-500/40 rounded-xl px-3.5 py-2"></div>
+                <button type="submit"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-vtb-gold to-vtb-goldLight hover:brightness-110 text-vtb-bg font-bold text-sm shadow-lg transition">
+                  Войти в аналитику
+                </button>
+              </form>
+            </section>
+          </div>
+        `;
+      }
+
+      const attempts = loadAttempts();
+      const count = attempts.length;
+      const avgTheory = count ? (attempts.reduce((s, a) => s + a.theoryScore, 0) / count).toFixed(1) : '0.0';
+      const avgPractice = count ? (attempts.reduce((s, a) => s + a.practiceScore, 0) / count).toFixed(1) : '0.0';
+      const passRate = count ? Math.round((attempts.filter(a => a.passed).length / count) * 100) : 0;
+
+      // Самый сложный вопрос (теория) и самая сложная ситуация (практика) по % ошибок
+      const itemStats = {};
+      attempts.forEach(a => {
+        (a.answers || []).forEach(ans => {
+          if (!itemStats[ans.itemId]) itemStats[ans.itemId] = { total: 0, errors: 0 };
+          itemStats[ans.itemId].total += 1;
+          if (!ans.isCorrect) itemStats[ans.itemId].errors += 1;
+        });
+      });
+
+      function findHardest(level) {
+        let hardest = null;
+        Object.keys(itemStats).forEach(id => {
+          const item = ALL_ITEMS_MAP[id];
+          if (!item || item.level !== level) return;
+          const st = itemStats[id];
+          const errorPct = st.total ? Math.round((st.errors / st.total) * 100) : 0;
+          if (!hardest || errorPct > hardest.errorPct) {
+            hardest = { item, errorPct, errors: st.errors, total: st.total };
+          }
+        });
+        return hardest;
+      }
+
+      const hardestTheory = findHardest(1);
+      const hardestPractice = findHardest(2);
+
+      // Сводная таблица по подразделениям
+      const deptMap = {};
+      attempts.forEach(a => {
+        const d = (a.department || 'Не указано').trim();
+        if (!deptMap[d]) deptMap[d] = { name: d, count: 0, sumT: 0, sumP: 0, sumTot: 0, passed: 0 };
+        deptMap[d].count += 1;
+        deptMap[d].sumT += a.theoryScore;
+        deptMap[d].sumP += a.practiceScore;
+        deptMap[d].sumTot += a.totalScore;
+        if (a.passed) deptMap[d].passed += 1;
+      });
+      const deptRows = Object.values(deptMap).sort((a, b) => (b.sumTot / b.count) - (a.sumTot / a.count));
+
+      // Поиск по ФИО в журнале
+      const searchNorm = normalizeName(state.analyticsSearch);
+      const logAttempts = [...attempts]
+        .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt))
+        .filter(a => !searchNorm || normalizeName(a.employeeName).includes(searchNorm));
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Заголовок и кнопки управления -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-vtb-goldLight">Управленческая панель</div>
+              <h2 class="text-2xl font-extrabold text-white">Аналитика руководителя</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="loadDemoData()"
+                      class="px-4 py-2.5 rounded-xl bg-vtb-gold hover:bg-vtb-goldLight text-vtb-bg text-xs sm:text-sm font-bold transition shadow-sm">
+                Загрузить демо-данные
+              </button>
+              <button onclick="exportCSV()"
+                      class="px-4 py-2.5 rounded-xl bg-vtb-blueBright hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                Экспорт в CSV
+              </button>
+              <button onclick="confirmClearDatabase()"
+                      class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-semibold transition">
+                Очистить базу
+              </button>
+              <button onclick="lockAnalytics()"
+                      class="px-4 py-2.5 rounded-xl bg-vtb-card hover:bg-vtb-cardLight border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-vtb-goldLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Заблокировать
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI-карточки -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-vtb-card rounded-2xl border border-slate-700/80 p-5 shadow-lg">
+              <div class="text-xs text-slate-400">Всего попыток</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">${count}</div>
+            </div>
+            <div class="bg-vtb-card rounded-2xl border border-vtb-blueBright/40 p-5 shadow-lg">
+              <div class="text-xs text-slate-400">Средний балл по теории</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-blue-300 mt-1.5">
+                ${avgTheory} <span class="text-sm font-medium text-slate-400">/ 15</span>
+              </div>
+            </div>
+            <div class="bg-vtb-card rounded-2xl border border-vtb-gold/40 p-5 shadow-lg">
+              <div class="text-xs text-slate-400">Средний балл по практике</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-vtb-goldLight mt-1.5">
+                ${avgPractice} <span class="text-sm font-medium text-slate-400">/ 12</span>
+              </div>
+            </div>
+            <div class="bg-vtb-card rounded-2xl border border-emerald-500/35 p-5 shadow-lg">
+              <div class="text-xs text-slate-400">Доля прошедших тест</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5">${passRate}%</div>
+            </div>
+          </section>
+
+          ${count === 0 ? `
+            <section class="bg-vtb-card rounded-3xl border border-slate-700/70 p-10 text-center space-y-3">
+              <div class="text-lg font-bold text-white">База результатов пока пуста</div>
+              <p class="text-sm text-slate-400 max-w-md mx-auto">
+                Пройдите тестирование или нажмите «Загрузить демо-данные», чтобы увидеть сводную аналитику и проблемные зоны.
+              </p>
+            </section>
+          ` : `
+            <!-- Самый сложный вопрос и самая сложная ситуация -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-vtb-card rounded-2xl p-5 border-l-4 border-l-rose-500 border-y border-r border-slate-700/70 shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Самый сложный теоретический вопрос</span>
+                  ${hardestTheory ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">${hardestTheory.errorPct}% ошибок</span>` : ''}
+                </div>
+                ${hardestTheory ? `
+                  <p class="mt-2.5 text-sm font-semibold text-white leading-snug">${escapeHtml(hardestTheory.item.question)}</p>
+                  <p class="mt-2 text-xs text-slate-400">Ошибок: ${hardestTheory.errors} из ${hardestTheory.total} попыток.</p>
+                ` : '<p class="mt-2 text-sm text-slate-500">Недостаточно данных</p>'}
+              </div>
+
+              <div class="bg-vtb-card rounded-2xl p-5 border-l-4 border-l-vtb-gold border-y border-r border-slate-700/70 shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-vtb-goldLight">Самая сложная практическая ситуация</span>
+                  ${hardestPractice ? `<span class="px-2.5 py-0.5 rounded-full bg-vtb-gold/20 text-vtb-goldLight text-xs font-bold">${hardestPractice.errorPct}% ошибок</span>` : ''}
+                </div>
+                ${hardestPractice ? `
+                  <div class="mt-2.5 text-sm font-bold text-white">${escapeHtml(hardestPractice.item.title)}</div>
+                  <p class="mt-1 text-xs text-slate-300">${escapeHtml(hardestPractice.item.question)}</p>
+                  <p class="mt-2 text-xs text-slate-400">Ошибок: ${hardestPractice.errors} из ${hardestPractice.total} попыток.</p>
+                ` : '<p class="mt-2 text-sm text-slate-500">Недостаточно данных</p>'}
+              </div>
+            </section>
+
+            <!-- Сводная таблица по подразделениям -->
+            <section class="bg-vtb-card rounded-3xl border border-slate-700/80 shadow-xl overflow-hidden">
+              <div class="p-5 sm:p-6 border-b border-slate-700/70">
+                <h3 class="text-lg font-bold text-white">Результаты по подразделениям</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead class="bg-vtb-bg/80 border-b border-slate-700 text-[11px] uppercase text-slate-400">
+                    <tr>
+                      <th class="py-3 px-5">Подразделение</th>
+                      <th class="py-3 px-3 text-center">Попыток</th>
+                      <th class="py-3 px-3 text-center">Ср. теория</th>
+                      <th class="py-3 px-3 text-center">Ср. практика</th>
+                      <th class="py-3 px-3 text-center">Ср. общий балл</th>
+                      <th class="py-3 px-5 text-center">% прохождения</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800">
+                    ${deptRows.map(r => {
+                      const pct = Math.round((r.passed / r.count) * 100);
+                      return `
+                        <tr class="hover:bg-white/[0.03]">
+                          <td class="py-3.5 px-5 font-semibold text-white">${escapeHtml(r.name)}</td>
+                          <td class="py-3.5 px-3 text-center text-slate-300">${r.count}</td>
+                          <td class="py-3.5 px-3 text-center text-blue-300 font-semibold">${(r.sumT / r.count).toFixed(1)}</td>
+                          <td class="py-3.5 px-3 text-center text-vtb-goldLight font-semibold">${(r.sumP / r.count).toFixed(1)}</td>
+                          <td class="py-3.5 px-3 text-center text-white font-bold">${(r.sumTot / r.count).toFixed(1)}</td>
+                          <td class="py-3.5 px-5 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${pct >= 70 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                              ${pct}%
+                            </span>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Журнал всех попыток с поиском по ФИО -->
+            <section class="bg-vtb-card rounded-3xl border border-slate-700/80 shadow-xl overflow-hidden">
+              <div class="p-5 sm:p-6 border-b border-slate-700/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold text-white">Журнал попыток сотрудников</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Показано записей: ${logAttempts.length} из ${count}</p>
+                </div>
+                <div class="sm:w-72">
+                  <input id="analyticsSearchInput" type="text"
+                         value="${escapeHtml(state.analyticsSearch)}"
+                         oninput="handleAnalyticsSearch(this.value)"
+                         placeholder="Поиск по ФИО сотрудника..."
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-vtb-bg border border-slate-600/80 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vtb-gold" />
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead class="bg-vtb-bg/80 border-b border-slate-700 text-[11px] uppercase text-slate-400">
+                    <tr>
+                      <th class="py-3 px-5">Сотрудник</th>
+                      <th class="py-3 px-3">Подразделение</th>
+                      <th class="py-3 px-3 text-center">Теория / Практика</th>
+                      <th class="py-3 px-3 text-center">Итого</th>
+                      <th class="py-3 px-3">Статус</th>
+                      <th class="py-3 px-5 text-right">Протокол</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800">
+                    ${logAttempts.length === 0 ? `
+                      <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400">Совпадений по ФИО не найдено.</td>
+                      </tr>
+                    ` : logAttempts.map(a => `
+                      <tr class="hover:bg-white/[0.03]">
+                        <td class="py-3.5 px-5">
+                          <div class="font-bold text-white">${escapeHtml(a.employeeName)}</div>
+                          <div class="text-[11px] text-slate-400">${formatDateTime(a.completedAt)}</div>
+                        </td>
+                        <td class="py-3.5 px-3 text-slate-300">${escapeHtml(a.department)}</td>
+                        <td class="py-3.5 px-3 text-center whitespace-nowrap">
+                          <span class="text-blue-300 font-semibold">${a.theoryScore}/15</span>
+                          <span class="text-slate-600 mx-1">|</span>
+                          <span class="${a.practiceScore < 8 ? 'text-rose-400' : 'text-vtb-goldLight'} font-semibold">${a.practiceScore}/12</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-center font-extrabold text-white">${a.totalScore}/27</td>
+                        <td class="py-3.5 px-3">
+                          <span class="inline-block px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${a.statusBadgeClass}">
+                            ${escapeHtml(a.statusLabel)}
+                          </span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <button onclick="openAttemptReport('${a.id}')"
+                                  class="px-3 py-1.5 rounded-lg bg-vtb-bg hover:bg-vtb-gold hover:text-vtb-bg border border-slate-600 text-slate-200 text-xs font-semibold transition">
+                            Отчет
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `}
+        </div>
+      `;
+    }
+
+    // Сохранение фокуса поля поиска при вводе
+    function handleAnalyticsSearch(val) {
+      state.analyticsSearch = val;
+      renderApp();
+      const input = document.getElementById('analyticsSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    // Инициализация приложения при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
